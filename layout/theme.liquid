@@ -1,6 +1,12 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
+    {% unless request.design_mode %}
+    <style>html.sy-cn-restricted{overflow:hidden!important}html.sy-cn-restricted body{margin:0!important;overflow:hidden!important}html.sy-cn-restricted body > :not(#sy-cn-restriction){display:none!important}#sy-cn-restriction{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:#fff;color:#1f2937;z-index:2147483647;font:16px/1.5 Arial,sans-serif}#sy-cn-restriction div{max-width:520px;text-align:center}#sy-cn-restriction h1{font-size:28px;line-height:1.2;margin:0 0 16px}</style>
+    <script>
+    (function(){function restrict(country){if(country!=='CN')return;document.documentElement.classList.add('sy-cn-restricted');function showNotice(){if(document.getElementById('sy-cn-restriction'))return;var main=document.createElement('main');main.id='sy-cn-restriction';main.setAttribute('role','main');main.innerHTML='<div><h1>Access unavailable in your region</h1><p>This storefront is currently unavailable from your location.</p></div>';document.body.prepend(main);document.title='Access unavailable in your region';}if(document.body)showNotice();else document.addEventListener('DOMContentLoaded',showNotice,{once:true});}fetch('/browsing_context_suggestions.json?country%5Benabled%5D=true',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('geo');return r.json();}).then(function(data){var country=data&&data.detected_values&&data.detected_values.country&&data.detected_values.country.handle;document.documentElement.setAttribute('data-sy-geoip-result',country||'unknown');restrict(country);}).catch(function(){document.documentElement.setAttribute('data-sy-geoip-result','unavailable');});})();
+    </script>
+    {% endunless %}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
